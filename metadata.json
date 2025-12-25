@@ -1,0 +1,14 @@
+
+{
+  "name": "Calorix",
+  "description": "Aplicativo de emagrecimento e saúde focado em metas definitivas, nutrição inteligente e acompanhamento com IA, totalmente unissex e inclusivo.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
+}
