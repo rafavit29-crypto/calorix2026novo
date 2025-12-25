@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Flame } from 'lucide-react';
 
@@ -37,7 +36,7 @@ const CalorieRing: React.FC<CalorieRingProps> = ({ consumed, target }) => {
           stroke="#3CB371"
           strokeWidth={stroke}
           strokeDasharray={`${circumference} ${circumference}`}
-          style={{ strokeDashoffset, transition: 'stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1)' }}
+          style={{ strokeDashoffset, transition: 'stroke-dashoffset 0.6s ease-in-out' }}
           strokeLinecap="round"
           fill="transparent"
           r={normalizedRadius}
@@ -45,10 +44,10 @@ const CalorieRing: React.FC<CalorieRingProps> = ({ consumed, target }) => {
           cy={radius}
         />
       </svg>
-      <div className="absolute flex flex-col items-center">
-        <Flame size={24} className="text-primary mb-1" strokeWidth={2} />
-        <span className="text-3xl font-bold text-main">{formattedRemaining}</span>
-        <span className="text-xs text-secondary font-medium uppercase tracking-wide">Restantes</span>
+      <div className="absolute flex flex-col items-center text-center">
+        <Flame size={24} className="text-primary mb-1" />
+        <span className="text-3xl font-bold text-main leading-none">{formattedRemaining}</span>
+        <span className="text-[10px] text-secondary font-bold uppercase tracking-wider mt-1">Restantes</span>
       </div>
     </div>
   );

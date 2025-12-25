@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
@@ -10,7 +9,7 @@ interface DailyGoalChartProps {
 const DailyGoalChart: React.FC<DailyGoalChartProps> = ({ consumed, target }) => {
   const data = [
     {
-      name: 'Hoje',
+      name: 'Progresso',
       consumido: Math.round(consumed),
       restante: Math.round(Math.max(0, target - consumed)),
       meta: Math.round(target)
@@ -27,13 +26,11 @@ const DailyGoalChart: React.FC<DailyGoalChartProps> = ({ consumed, target }) => 
           <p className="font-bold text-gray-800 mb-1">Resumo Calórico</p>
           <p className="text-primary">Consumido: <span className="font-bold">{Math.round(consumed).toLocaleString('pt-BR')}</span> kcal</p>
           <p className="text-gray-400">Meta: <span className="font-bold">{Math.round(target).toLocaleString('pt-BR')}</span> kcal</p>
-          <div className="mt-2 pt-2 border-t border-gray-50">
-            {isOver ? (
+          {isOver && (
+            <div className="mt-2 pt-2 border-t border-gray-50">
               <p className="text-red-500 font-bold">Excedeu: {Math.round(consumed - target).toLocaleString('pt-BR')} kcal</p>
-            ) : (
-              <p className="text-orange-500 font-bold">Faltam: {Math.round(target - consumed).toLocaleString('pt-BR')} kcal</p>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       );
     }
@@ -42,36 +39,36 @@ const DailyGoalChart: React.FC<DailyGoalChartProps> = ({ consumed, target }) => 
 
   return (
     <div className="w-full h-48 flex flex-col">
-      <div className="flex justify-between items-end mb-2 px-2">
+      <div className="flex justify-between items-end mb-4 px-2">
         <div>
-           <span className="text-xs font-bold text-gray-400 uppercase tracking-wide">Progresso da Meta</span>
-           <div className="flex items-baseline gap-1">
-             <span className={`text-xl font-bold ${isOver ? 'text-red-500' : 'text-gray-800'}`}>
+           <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Progresso da Meta</span>
+           <div className="flex items-baseline gap-1 mt-1">
+             <span className={`text-2xl font-black ${isOver ? 'text-red-500' : 'text-gray-800'}`}>
                {Math.round(percentage)}%
              </span>
-             <span className="text-xs text-gray-400">concluído</span>
+             <span className="text-[10px] text-gray-400 font-bold uppercase">Concluído</span>
            </div>
         </div>
         <div className="text-right">
-           <span className="text-xs text-gray-400 block">Faltam</span>
-           <span className="text-sm font-bold text-primary">
+           <span className="text-[10px] font-bold text-gray-400 uppercase block mb-1">Faltam</span>
+           <span className="text-sm font-black text-primary">
              {Math.round(Math.max(0, target - consumed)).toLocaleString('pt-BR')} <span className="text-[10px] font-normal text-gray-400">kcal</span>
            </span>
         </div>
       </div>
 
-      <div className="flex-1 w-full bg-gray-50 rounded-2xl p-2 border border-gray-100 relative min-w-0">
+      <div className="flex-1 w-full bg-gray-50 rounded-2xl p-2 border border-gray-100 relative overflow-hidden">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
             layout="vertical"
             barSize={32}
-            margin={{ top: 0, right: 20, left: 0, bottom: 0 }}
+            margin={{ top: 0, right: 0, left: 0, bottom: 0 }}
           >
             <XAxis type="number" hide domain={[0, Math.max(target, consumed)]} />
             <YAxis type="category" dataKey="name" hide />
             <Tooltip content={<CustomTooltip />} cursor={{fill: 'transparent'}} />
-            <Bar dataKey="meta" fill="#E2E8F0" radius={[10, 10, 10, 10]} stackId="a" isAnimationActive={false} className="opacity-30" />
+            <Bar dataKey="meta" fill="#E2E8F0" radius={[10, 10, 10, 10]} isAnimationActive={false} opacity={0.3} />
           </BarChart>
         </ResponsiveContainer>
 
@@ -80,9 +77,7 @@ const DailyGoalChart: React.FC<DailyGoalChartProps> = ({ consumed, target }) => 
            <div 
              className={`h-full rounded-full transition-all duration-1000 ${isOver ? 'bg-red-400' : 'bg-primary'}`}
              style={{ width: `${Math.min((consumed / target) * 100, 100)}%` }}
-           >
-              <div className="w-full h-full opacity-10 bg-white" style={{ backgroundImage: 'linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent)', backgroundSize: '1rem 1rem' }}></div>
-           </div>
+           ></div>
         </div>
       </div>
     </div>

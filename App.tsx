@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import Layout from './components/Layout';
 import Dashboard from './components/Dashboard';
@@ -12,7 +11,7 @@ import Community from './components/Community';
 import Onboarding from './components/Onboarding';
 import Gamification from './components/Gamification';
 import CalendarHistory from './components/CalendarHistory';
-import Integrations from './components/Integrations'; 
+import Integrations from './components/Integrations';
 import ProfileView from './components/ProfileView';
 import ToastSystem, { Toast } from './components/ToastSystem';
 import Login from './components/Login';

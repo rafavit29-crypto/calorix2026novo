@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { AppState, Tab, FoodItem, Micronutrients } from '../types';
 import { Coffee, Sun, Moon, Cookie, Plus, Clock, Droplets, ChevronRight, Zap, MessageCircle, User, Calendar } from 'lucide-react';
@@ -10,7 +9,7 @@ import MicronutrientTracker from './MicronutrientTracker';
 import ProfileModal from './ProfileModal';
 import RemindersModal from './RemindersModal';
 import DailyGoalChart from './DailyGoalChart';
-import DailySummary from './DailySummary'; 
+import DailySummary from './DailySummary';
 
 interface DashboardProps {
   state: AppState;
@@ -83,7 +82,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
         }
     } else {
         if (addFood) {
-            // Se foodData for um array (salvamento em lote da IA), prepara todos os itens
             if (Array.isArray(foodData)) {
                 const newItems = foodData.map(data => ({
                   id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
@@ -110,7 +108,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
 
   return (
     <div className="space-y-6 md:space-y-8 pb-4">
-      
       {showCoach && (
         <div className="bg-primary/10 border border-primary/20 rounded-xl p-4 flex items-center justify-between animate-slide-up">
            <div className="flex items-center gap-3">
@@ -136,26 +133,14 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
                <User size={24} className="text-gray-300" />
              )}
            </div>
-           
            <div className="flex flex-col">
              <h1 className="text-xl md:text-3xl font-bold text-main">Olá, {state.user.name || 'Usuária'}</h1>
              <p className="text-xs md:text-base text-secondary mt-0.5 md:mt-1">Aqui está o resumo do seu dia.</p>
            </div>
         </div>
-
         <div className="flex gap-2 pl-16 md:pl-0">
-           <button 
-             onClick={() => setIsRemindersOpen(true)}
-             className="px-3 py-1.5 md:px-4 md:py-2 bg-white border border-gray-200 rounded-lg text-xs md:text-sm font-medium text-secondary hover:border-primary hover:text-primary transition-all"
-           >
-             Lembretes
-           </button>
-           <button 
-             onClick={() => setIsProfileModalOpen(true)}
-             className="px-3 py-1.5 md:px-4 md:py-2 bg-primary text-white rounded-lg text-xs md:text-sm font-medium hover:bg-primary-dark transition-all shadow-sm"
-           >
-             Editar Perfil
-           </button>
+           <button onClick={() => setIsRemindersOpen(true)} className="px-3 py-1.5 md:px-4 md:py-2 bg-white border border-gray-200 rounded-lg text-xs md:text-sm font-medium text-secondary hover:border-primary hover:text-primary transition-all">Lembretes</button>
+           <button onClick={() => setIsProfileModalOpen(true)} className="px-3 py-1.5 md:px-4 md:py-2 bg-primary text-white rounded-lg text-xs md:text-sm font-medium hover:bg-primary-dark transition-all shadow-sm">Editar Perfil</button>
         </div>
       </div>
 
@@ -165,24 +150,18 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
               <div className="flex flex-col items-center">
                 <CalorieRing consumed={consumedCalories} target={targetCalories} />
               </div>
-              
               <div className="h-px w-full sm:w-px sm:h-32 bg-gray-100"></div>
-
               <div className="flex-1 w-full">
                 <MacroDisplay consumed={consumedMacros} target={targetMacros} />
               </div>
            </div>
-           
            <div className="pt-4 md:pt-6 border-t border-gray-50">
               <DailyGoalChart consumed={consumedCalories} target={targetCalories} />
            </div>
         </div>
 
         <div className="flex flex-col gap-4">
-          <div 
-            onClick={() => setActiveTab(Tab.JEJUM)}
-            className="flex-1 card-saas p-5 md:p-6 cursor-pointer hover:shadow-hover transition-all group border-l-4 border-l-primary"
-          >
+          <div onClick={() => setActiveTab(Tab.JEJUM)} className="flex-1 card-saas p-5 md:p-6 cursor-pointer hover:shadow-hover transition-all group border-l-4 border-l-primary">
              <div className="flex justify-between items-start mb-2">
                 <div className="p-2 bg-primary-light text-primary rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
                   <Clock size={20} />
@@ -190,15 +169,9 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
                 {fastingActive && <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>}
              </div>
              <p className="text-xs font-semibold text-secondary uppercase tracking-wide">Jejum</p>
-             <h3 className="text-lg font-bold text-main mt-1">
-               {fastingActive ? 'Ativo' : 'Iniciar'}
-             </h3>
+             <h3 className="text-lg font-bold text-main mt-1">{fastingActive ? 'Ativo' : 'Iniciar'}</h3>
           </div>
-
-          <div 
-            onClick={() => setActiveTab(Tab.JEJUM)}
-            className="flex-1 card-saas p-5 md:p-6 cursor-pointer hover:shadow-hover transition-all group border-l-4 border-l-blue-400"
-          >
+          <div onClick={() => setActiveTab(Tab.JEJUM)} className="flex-1 card-saas p-5 md:p-6 cursor-pointer hover:shadow-hover transition-all group border-l-4 border-l-blue-400">
              <div className="flex justify-between items-start mb-2">
                 <div className="p-2 bg-blue-50 text-blue-500 rounded-lg group-hover:bg-blue-500 group-hover:text-white transition-colors">
                   <Droplets size={20} />
@@ -214,11 +187,7 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
                 <div className="bg-blue-400 h-full rounded-full" style={{ width: `${Math.min((waterIntake/waterGoal)*100, 100)}%` }}></div>
              </div>
           </div>
-
-          <div 
-            onClick={() => setActiveTab(Tab.CALENDARIO)}
-            className="flex-1 card-saas p-5 md:p-6 cursor-pointer hover:shadow-hover transition-all group border-l-4 border-l-purple-400"
-          >
+          <div onClick={() => setActiveTab(Tab.CALENDARIO)} className="flex-1 card-saas p-5 md:p-6 cursor-pointer hover:shadow-hover transition-all group border-l-4 border-l-purple-400">
              <div className="flex justify-between items-start mb-2">
                 <div className="p-2 bg-purple-50 text-purple-500 rounded-lg group-hover:bg-purple-500 group-hover:text-white transition-colors">
                   <Calendar size={20} />
@@ -234,10 +203,7 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
       <DailySummary state={state} />
 
       {updateMicronutrients && (
-        <MicronutrientTracker 
-          data={todaysStats?.micronutrients} 
-          onUpdate={updateMicronutrients} 
-        />
+        <MicronutrientTracker data={todaysStats?.micronutrients} onUpdate={updateMicronutrients} />
       )}
 
       <div className="space-y-4">
@@ -247,74 +213,20 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setActiveTab, addFood, edi
              <Plus size={16} /> Adicionar
            </button>
         </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-          <MealCard 
-            title="Café da Manhã" 
-            items={getMealItems('cafe')} 
-            icon={<Coffee size={18} />}
-            onAddClick={() => openAddModal('cafe')}
-            onEditClick={openEditModal}
-            onRemove={removeFood}
-          />
-          
-          <MealCard 
-            title="Almoço" 
-            items={getMealItems('almoco')} 
-            icon={<Sun size={18} />}
-            onAddClick={() => openAddModal('almoco')}
-            onEditClick={openEditModal}
-            onRemove={removeFood}
-          />
-
-          <MealCard 
-            title="Jantar" 
-            items={getMealItems('jantar')} 
-            icon={<Moon size={18} />}
-            onAddClick={() => openAddModal('jantar')}
-            onEditClick={openEditModal}
-            onRemove={removeFood}
-          />
-
-          <MealCard 
-            title="Lanches" 
-            items={getMealItems('lanche')} 
-            icon={<Cookie size={18} />}
-            onAddClick={() => openAddModal('lanche')}
-            onEditClick={openEditModal}
-            onRemove={removeFood}
-          />
+          <MealCard title="Café da Manhã" items={getMealItems('cafe')} icon={<Coffee size={18} />} onAddClick={() => openAddModal('cafe')} onEditClick={openEditModal} onRemove={removeFood} />
+          <MealCard title="Almoço" items={getMealItems('almoco')} icon={<Sun size={18} />} onAddClick={() => openAddModal('almoco')} onEditClick={openEditModal} onRemove={removeFood} />
+          <MealCard title="Jantar" items={getMealItems('jantar')} icon={<Moon size={18} />} onAddClick={() => openAddModal('jantar')} onEditClick={openEditModal} onRemove={removeFood} />
+          <MealCard title="Lanches" items={getMealItems('lanche')} icon={<Cookie size={18} />} onAddClick={() => openAddModal('lanche')} onEditClick={openEditModal} onRemove={removeFood} />
         </div>
       </div>
 
-      <AddFoodModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        onSave={handleSaveFood}
-        mealType={selectedMealType}
-        initialData={editingFoodItem}
-      />
-      
+      <AddFoodModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onSave={handleSaveFood} mealType={selectedMealType} initialData={editingFoodItem} />
       {updateProfile && (
-        <ProfileModal
-          isOpen={isProfileModalOpen}
-          onClose={() => {
-            setIsProfileModalOpen(false);
-            if(isProfileOpen) setActiveTab(Tab.DASHBOARD);
-          }}
-          user={state.user}
-          currentGoal={state.goal}
-          onSave={updateProfile}
-        />
+        <ProfileModal isOpen={isProfileModalOpen} onClose={() => { setIsProfileModalOpen(false); if(isProfileOpen) setActiveTab(Tab.DASHBOARD); }} user={state.user} currentGoal={state.goal} onSave={updateProfile} />
       )}
-
       {setReminders && (
-        <RemindersModal 
-          isOpen={isRemindersOpen}
-          onClose={() => setIsRemindersOpen(false)}
-          reminders={state.reminders}
-          setReminders={setReminders}
-        />
+        <RemindersModal isOpen={isRemindersOpen} onClose={() => setIsRemindersOpen(false)} reminders={state.reminders} setReminders={setReminders} />
       )}
     </div>
   );
